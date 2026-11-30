@@ -44,3 +44,6 @@ One number first: days until it shows up. Everything below serves that.
 
 ## Ingested 2026-11-18
 - [ ] iOS? (Question: ship an iOS version, or check its iOS status?)
+
+## Ingested 2026-11-29
+- [ ] Love the animated hero, background and footer; how do we turn it into a reusable model for other landings?
