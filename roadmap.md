@@ -47,3 +47,6 @@ One number first: days until it shows up. Everything below serves that.
 
 ## Ingested 2026-11-29
 - [ ] Love the animated hero, background and footer; how do we turn it into a reusable model for other landings?
+
+## Ingested 2026-12-13
+- [ ] (Note "Cartons") "Still rejected?" Yes, checked with `asc` on 2026-12-13: iOS 1.1.0 is REJECTED, Mac 1.0.0 is live. Read the thread, fix or answer it, send nothing without Joshua's yes.
