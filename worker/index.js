@@ -37,8 +37,8 @@ async function track(env, number) {
       await new Promise((r) => setTimeout(r, 500));
       await page.evaluate(() => document.querySelectorAll("button").forEach((b) => {
         if (/^\s*shipment details/i.test(b.innerText) && b.getAttribute("aria-expanded") !== "true") b.click();
-      }));
-      const text = await page.evaluate(() => document.body ? document.body.innerText : "");
+      })).catch(() => {});  // UPS reloads itself partway through; the next pass reads the new page
+      const text = await page.evaluate(() => document.body ? document.body.innerText : "").catch(() => "");
       if (isNotFound(text)) return { error: "UPS can't find this number yet." , status: 404 };
       const s = parse(text, number);
       // no date: UPS has none yet, or it is still rendering. Give it 3 seconds to show up.
