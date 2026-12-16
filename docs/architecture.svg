@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="ti de">
+<title id="ti">How Cartons works</title>
+<desc id="de">The app opens UPS's tracking page in a hidden web view, reads the text and works out the days left. The list syncs through iCloud and feeds the widget and the Live Activity. The website does the same read through a Cloudflare Worker.</desc>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8c5a2c"/></marker></defs>
+<style>text{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}.g{fill:#fdfbf7}.l{fill:#f4eee4}.b{fill:#fff;stroke:#d9c6ad}.k{fill:#f6dcaa;stroke:#c88f55}.t{font-size:15px;font-weight:600;fill:#2b1a0b}.s{font-size:12.5px;fill:#6f5a46}.h{font-size:13px;font-weight:600;fill:#8c5a2c}.a{fill:none;stroke:#8c5a2c;stroke-width:1.8}</style>
+<rect class="g" width="960" height="500" rx="20"/>
+<rect class="l" x="20" y="20" width="700" height="270" rx="18"/><text class="h" x="36" y="46">iPhone, iPad and Mac app</text>
+<rect class="l" x="20" y="310" width="700" height="170" rx="18"/><text class="h" x="36" y="336">Website</text>
+<rect class="b" x="36" y="62" width="190" height="86" rx="14"/><text class="t" x="52" y="90">Add a package</text><text class="s" x="52" y="112">Paste a number or link</text><text class="s" x="52" y="130">Share from Mail or Safari</text>
+<rect class="b" x="266" y="62" width="190" height="86" rx="14"/><text class="t" x="282" y="90">Store</text><text class="s" x="282" y="112">The list, checks, errors</text><text class="s" x="282" y="130">Saved on the device</text>
+<rect class="b" x="496" y="62" width="208" height="86" rx="14"/><text class="t" x="512" y="90">UPSPage</text><text class="s" x="512" y="112">Opens UPS in a hidden web</text><text class="s" x="512" y="130">view and reads its text</text>
+<rect class="b" x="36" y="188" width="190" height="86" rx="14"/><text class="t" x="52" y="216">iCloud</text><text class="s" x="52" y="238">Same list on every device</text><text class="s" x="52" y="256">Key-value store, no server</text>
+<rect class="b" x="266" y="188" width="190" height="86" rx="14"/><text class="t" x="282" y="216">App Group</text><text class="s" x="282" y="238">What the widget may read</text><text class="s" x="282" y="256">iPhone and iPad only</text>
+<rect class="b" x="496" y="188" width="208" height="86" rx="14"/><text class="t" x="512" y="216">Countdown</text><text class="s" x="512" y="238">Home and Lock Screen widget</text><text class="s" x="512" y="256">Live Activity</text>
+<rect class="b" x="36" y="352" width="190" height="86" rx="14"/><text class="t" x="52" y="380">Web app</text><text class="s" x="52" y="402">List kept in the browser</text><text class="s" x="52" y="420">web/app.js</text>
+<rect class="b" x="266" y="352" width="190" height="86" rx="14"/><text class="t" x="282" y="380">Cloudflare Worker</text><text class="s" x="282" y="402">/api/track, 15 minute cache</text><text class="s" x="282" y="420">10 lookups a minute each</text>
+<rect class="b" x="496" y="352" width="208" height="86" rx="14"/><text class="t" x="512" y="380">Headless Chrome</text><text class="s" x="512" y="402">Loads the UPS page, then</text><text class="s" x="512" y="420">worker/parse.js reads it</text>
+<rect class="k" x="770" y="206" width="166" height="104" rx="14"/><text class="t" x="786" y="234">ups.com</text><text class="s" x="786" y="256">The public tracking</text><text class="s" x="786" y="274">page anyone can open</text>
+<path class="a" d="M226 105H262" marker-end="url(#m)"/>
+<path class="a" d="M456 105H492" marker-end="url(#m)"/>
+<path class="a" d="M704 105H853V202" marker-end="url(#m)"/>
+<path class="a" d="M320 148V168H131V184" marker-end="url(#m)"/>
+<path class="a" d="M361 148V184" marker-end="url(#m)"/>
+<path class="a" d="M456 231H492" marker-end="url(#m)"/>
+<path class="a" d="M226 395H262" marker-end="url(#m)"/>
+<path class="a" d="M456 395H492" marker-end="url(#m)"/>
+<path class="a" d="M704 395H853V314" marker-end="url(#m)"/>
+</svg>

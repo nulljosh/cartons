@@ -2,13 +2,11 @@
 
 One number first: days until it shows up. Everything below serves that.
 
-## v1.1 (next build, while 1.0 is in review)
-- [ ] **Resume here (2026-12-15).** Apple rejected iOS 1.1.0 (3) on 2026-11-26, guideline 2.1(a): the sample number in our review notes (1Z999AA10123456784) is Label Created with no date, and the parser dropped any page without a date. Fixed in app and Worker, build 4, with a "See a sample" package. Left: screenshot QA on iPad Air 11 and Mac, `web/mac.webp` for the landing page, `npx wrangler deploy`, archive and upload build 4, new review notes, then resubmit on Joshua's yes. The live Mac 1.0.0 has the same bug and needs 1.0.1.
+## Now
+- [ ] iPhone and iPad 1.1.0 build 4: watch for Apple's answer (build 3 was rejected 2026-11-26 under 2.1(a), fixed)
+- [ ] Mac 1.0.1: ship the fix for packages with no delivery date, 1.0.0 still shows an error
 
 ## v1 to v10: the tracker people keep
-- v3 Widgets: next delivery on the home and lock screen (blocked: the App Group needs Joshua to run `asc web auth login` himself)
-- v4 Share sheet: send a tracking link from Mail or Safari straight in
-- v5 Live Activity for out-for-delivery day
 - v6 Canada Post and USPS (Canada Post 403s plain requests, so it needs the WebKit reader; waiting on one real Canada Post number to build against)
 - v7 FedEx and DHL
 - v8 Amazon order links
@@ -36,18 +34,3 @@ One number first: days until it shows up. Everything below serves that.
 - v80 Web app at parity with iOS, synced through iCloud web
 - v90 Open data export, JSON and CSV
 - v100 Ten years of packages in one calm list
-
-## Ingested 2026-10-22
-
-## Ingested 2026-11-13
-
-## Ingested 2026-11-16
-
-## Ingested 2026-11-18
-- [ ] iOS? (Question: ship an iOS version, or check its iOS status?)
-
-## Ingested 2026-11-29
-- [ ] Love the animated hero, background and footer; how do we turn it into a reusable model for other landings?
-
-## Ingested 2026-12-13
-- [ ] (Note "Cartons") "Still rejected?" Yes, checked with `asc` on 2026-12-13: iOS 1.1.0 is REJECTED, Mac 1.0.0 is live. Read the thread, fix or answer it, send nothing without Joshua's yes.

@@ -9,8 +9,8 @@ targets:
     sources:
       - app/Cartons
       - app/Shared
-      - Cartons.icon
-      - Tuck.icon
+      - app/Cartons.icon
+      - app/Tuck.icon
       - path: fonts
         includes: ["*.ttf"]
         buildPhase: resources

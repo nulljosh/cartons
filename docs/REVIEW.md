@@ -3,10 +3,20 @@
 ## Privacy nutrition label
 Data Not Collected. Cartons has no account, no analytics and no server for the app. Tracking numbers stay on the device and in the user's own iCloud key-value store.
 
-## Review notes (paste into App Store Connect)
-Cartons tracks UPS packages. Tap +, paste a UPS tracking number (they start with 1Z) or a full UPS tracking link, and Cartons shows the status and a countdown to the delivery date. No sign-in is needed.
+## Review notes (1.1.0, build 4)
+Build 4 fixes the bug you reported under 2.1(a), where tracking showed no details.
 
-To try it, use any live UPS tracking number. Cartons loads UPS's public tracking page for that number, the same page a person would open in Safari, and shows the result in a simpler layout. Each package has an "Open on ups.com" link to the source page.
+The cause: our notes gave you UPS's sample number, 1Z999AA10123456784. UPS lists it as Label Created with no delivery date, and Cartons wrongly treated a package without a date as UPS not answering. It now shows the status, progress steps, service and destination for these packages, with "No delivery date yet" where the countdown goes. We checked this on an iPad Air 11-inch simulator.
+
+To try it, no account needed:
+1. On the empty Packages screen, tap See a sample. It adds a made-up package, labeled Sample package, that shows the full countdown without asking UPS.
+2. Open it and tap Follow on Lock Screen to start the Live Activity.
+3. Add the Cartons Countdown widget from the Home Screen.
+4. For a live lookup, tap +, enter 1Z999AA10123456784 and open it. The answer comes from UPS's public tracking page and can take up to 20 seconds. Any real UPS number works too and shows a countdown once UPS has set a date.
+
+You can also add a package by sharing a UPS email or link from Mail or Safari to Cartons.
+
+Check every number in these notes in the build being sent. Build 3 was rejected because the sample number here had no delivery date and the app showed an error for it.
 
 ## Screenshots
 `brand/screenshots/iphone/` (6.9 inch, Cartons-QA-Max simulator, status bar 9:41) and `brand/screenshots/mac/`. They use the `-demo` launch flag (debug builds only): sample packages on UPS's published example number pattern, no real shipment.
