@@ -9,7 +9,7 @@ final class UPSPage: NSObject {
     enum Failure: LocalizedError {
         case notFound, timedOut
         var errorDescription: String? {
-            self == .notFound ? "UPS can't find this number yet." : "UPS didn't answer. Pull to retry."
+            self == .notFound ? String(localized: "UPS can't find this number yet.") : String(localized: "UPS didn't answer. Pull to retry.")
         }
     }
 
@@ -21,14 +21,20 @@ final class UPSPage: NSObject {
         defer { self.web = nil }
         web.load(URLRequest(url: URL(string: "https://www.ups.com/track?loc=en_US&tracknum=\(number)&requester=ST/trackdetails")!))
 
+        var dateless: (status: Status, polls: Int)?
         for _ in 0..<40 {  // up to 20s for the page's scripts to fill in the result
             try await Task.sleep(for: .milliseconds(500))
             // open "Shipment Details" so service and destination render
             _ = try? await web.evaluateJavaScript("document.querySelectorAll('button').forEach(b=>{if(/^\\s*shipment details/i.test(b.innerText)&&b.getAttribute('aria-expanded')!=='true')b.click()})")
             let text = (try? await web.evaluateJavaScript("document.body ? document.body.innerText : ''")) as? String ?? ""
             if UPSPage.isNotFound(text) { throw Failure.notFound }
-            if let s = UPSPage.parse(text, number: number) { return s }
+            guard let s = UPSPage.parse(text, number: number) else { continue }
+            if s.eta != nil { return s }
+            // no date: UPS has none yet (label just created), or it is still rendering. Give it 3 seconds to show up.
+            dateless = (s, (dateless?.polls ?? 0) + 1)
+            if dateless!.polls > 6 { return s }
         }
+        if let dateless { return dateless.status }
         throw Failure.timedOut
     }
 
@@ -50,10 +56,11 @@ final class UPSPage: NSObject {
             .filter { !$0.isEmpty && !icons.contains($0) }
         let lower = lines.map { $0.lowercased() }
         let squash = { (s: String) in s.replacingOccurrences(of: " ", with: "").uppercased() }
-        // the result has rendered once our number and a date label are both on the page
+        // the result has rendered once our number is on the page with a date label or the progress bar;
+        // a package whose label was just created has no date label at all
         guard lines.contains(where: { squash($0) == squash(number) }) else { return nil }
         let dateLabels = ["estimated delivery", "scheduled delivery", "delivered on", "delivery date", "delivered"]
-        guard lower.contains(where: { l in dateLabels.contains { l.hasPrefix($0) } }) else { return nil }
+        guard lower.contains(where: { l in l == "active" || dateLabels.contains { l.hasPrefix($0) } }) else { return nil }
 
         // the progress bar marks the current step with "active" on the next line; otherwise take the first known headline
         let active = zip(lines, lower.dropFirst()).first { $0.1 == "active" }?.0

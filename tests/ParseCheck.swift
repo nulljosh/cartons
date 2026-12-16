@@ -60,6 +60,10 @@ struct ParseCheck {
         // a delivered page with no date: never show the next line as the date
         let bare = UPSPage.parse("Delivered\nLatest Update\n\(n)\nService\nUPS Express 12:00", number: n)!
         assert(bare.delivered && bare.eta == nil, bare.eta ?? "nil")
+        // real page for UPS's sample number, captured 2026-12-15: label created, no date anywhere (App Review rejected 1.1.0 on this)
+        let label = UPSPage.parse("Tracking Details\n\(n)\ncontent_copy\nCopy Tracking Number\nLabel Created\nLatest Update\nNo Information Available\nNon-clickable step 5\nDelivery\ninactive\nNon-clickable step 4\nOut for Delivery\ninactive\nNon-clickable step 3\nOn the Way\ninactive\nNon-clickable step 2\nWe Have Your Package\ninactive\nNon-clickable step 1\nLabel Created\nactive\n Show Details keyboard_arrow_down\nShipment Details", number: n)!
+        assert(label.status == "Label Created" && label.eta == nil && !label.delivered, label.status)
+        assert(label.steps.map(\.name) == ["Label Created", "We Have Your Package", "On the Way", "Out for Delivery", "Delivery"])
         assert(UPSPage.parse("Tracking Details\nLoading", number: n) == nil)
         assert(UPSPage.isNotFound("We could not locate the shipment details for this tracking number."))
 

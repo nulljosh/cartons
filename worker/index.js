@@ -32,6 +32,7 @@ async function track(env, number) {
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9" });
     await page.goto("https://www.ups.com/us/en/home", { waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => {});  // pick up the site's cookies first
     await page.goto(`https://www.ups.com/track?loc=en_US&tracknum=${number}&requester=ST/trackdetails`, { waitUntil: "domcontentloaded", timeout: 20000 });
+    let dateless = 0;
     for (let i = 0; i < 40; i++) {  // up to 20s for the page's scripts to render the result
       await new Promise((r) => setTimeout(r, 500));
       await page.evaluate(() => document.querySelectorAll("button").forEach((b) => {
@@ -40,7 +41,8 @@ async function track(env, number) {
       const text = await page.evaluate(() => document.body ? document.body.innerText : "");
       if (isNotFound(text)) return { error: "UPS can't find this number yet." , status: 404 };
       const s = parse(text, number);
-      if (s) return s;
+      // no date: UPS has none yet, or it is still rendering. Give it 3 seconds to show up.
+      if (s && (s.eta || ++dateless > 6 || i === 39)) return s;
       if (i === 39) return { error: "UPS didn't answer.", status: 504, sample: text.slice(0, 300) };
     }
   } finally {

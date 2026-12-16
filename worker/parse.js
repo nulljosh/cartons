@@ -14,7 +14,8 @@ export function parse(text, number) {
   const lower = lines.map((l) => l.toLowerCase());
   const squash = (s) => s.replace(/ /g, "").toUpperCase();
   if (!lines.some((l) => squash(l) === squash(number))) return null;
-  if (!lower.some((l) => DATE_LABELS.some((d) => l.startsWith(d)))) return null;
+  // a package whose label was just created has no date label at all, only the progress bar
+  if (!lower.some((l) => l === "active" || DATE_LABELS.some((d) => l.startsWith(d)))) return null;
 
   const activeIdx = lower.findIndex((l, i) => i > 0 && l === "active");
   const active = activeIdx > 0 ? lines[activeIdx - 1] : null;

@@ -29,6 +29,11 @@ struct PackageList: View {
                                     .padding(.horizontal, 24).frame(minHeight: 48).background(Capsule().fill(Brand.accent)).contentShape(Capsule())
                             }
                             .buttonStyle(.plain)
+                            Button { store.addSample() } label: {
+                                Text("See a sample").font(.carton(.subheadline, "Semibold")).foregroundStyle(Brand.accent)
+                                    .padding(.horizontal, 24).frame(minHeight: 48).contentShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 } else {
@@ -134,12 +139,16 @@ struct Detail: View {
 
     var body: some View {
         List {
-            if status == nil, let e = store.errors[parcel.number] {
+            if status == nil {
                 Section {
                     VStack(spacing: 12) {
                         Mascot(size: 120, lively: false).accessibilityHidden(true)
-                        Text("Tuck couldn't reach UPS").font(.carton(.headline, "Semibold"))
-                        Text(e).font(.carton(.subheadline)).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        if let e = store.errors[parcel.number] {
+                            Text(e).font(.carton(.headline, "Semibold")).multilineTextAlignment(.center)
+                        } else {
+                            ProgressView()
+                            Text("Checking").font(.carton(.subheadline)).foregroundStyle(.secondary)
+                        }
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 16)
                 }
@@ -164,11 +173,16 @@ struct Detail: View {
                 }
                 .sensoryFeedback(.success, trigger: cheer) { _, new in new }
             }
-            if let s = status, let d = s.daysLeft, !s.delivered {
+            if let s = status, !s.delivered {
                 Section {
                     VStack(spacing: 4) {
-                        Text(d <= 0 ? "Today" : "\(d)").font(.carton(.largeTitle, "Bold", size: d <= 0 ? 34 : 64)).foregroundStyle(Brand.accent)
-                        Text(d <= 0 ? "arriving" : d == 1 ? "day to go" : "days to go").font(.carton(.subheadline, "Medium")).foregroundStyle(.secondary)
+                        if let d = s.daysLeft {
+                            Text(d <= 0 ? "Today" : "\(d)").font(.carton(.largeTitle, "Bold", size: d <= 0 ? 34 : 64)).foregroundStyle(Brand.accent)
+                            Text(d <= 0 ? "arriving" : d == 1 ? "day to go" : "days to go").font(.carton(.subheadline, "Medium")).foregroundStyle(.secondary)
+                        } else {  // label created: UPS gives no date until it has the box
+                            Text(s.status).font(.carton(.title, "Bold")).foregroundStyle(Brand.accent).multilineTextAlignment(.center)
+                            Text("No delivery date yet").font(.carton(.subheadline, "Medium")).foregroundStyle(.secondary)
+                        }
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 16)
                     .accessibilityElement(children: .combine)
@@ -221,7 +235,9 @@ struct Detail: View {
                         }
                 }
                 #endif
-                Link("Open on ups.com", destination: URL(string: "https://www.ups.com/track?tracknum=\(parcel.number)")!)
+                if parcel.number != Store.sample {
+                    Link("Open on ups.com", destination: URL(string: "https://www.ups.com/track?tracknum=\(parcel.number)")!)
+                }
             }
         }
         .cartonList()

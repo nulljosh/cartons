@@ -47,6 +47,11 @@ struct Countdown: Widget {
 
 private func title(_ s: Snap) -> String { s.name.isEmpty ? String(localized: "Your package") : s.name }
 
+/// What the widget says with no countdown to show.
+private func idle(_ e: Entry) -> String {
+    e.onTheWay > 0 ? String(localized: "No delivery date yet") : String(localized: "No packages on the way")
+}
+
 private func dayWord(_ d: Int) -> String {
     d <= 0 ? String(localized: "Today") : d == 1 ? String(localized: "Tomorrow") : String(localized: "\(d) days")
 }
@@ -63,13 +68,13 @@ struct CountdownView: View {
         let d = entry.next.flatMap { $0.eta }.map { Shared.days(to: $0, from: entry.date) }
         switch family {
         case .accessoryInline:
-            if let n = entry.next, let d { Text("\(title(n)): \(dayWord(d))") } else { Text("No packages on the way") }
+            if let n = entry.next, let d { Text("\(title(n)): \(dayWord(d))") } else { Text(idle(entry)) }
         case .accessoryCircular:
             VStack(spacing: 0) {
                 Image(systemName: "shippingbox").font(.caption)
                 Text(d.map { $0 <= 0 ? String(localized: "Now") : "\($0)" } ?? "-").font(.title3.bold())
             }
-            .accessibilityLabel(d.map(dayWord) ?? String(localized: "No packages on the way"))
+            .accessibilityLabel(d.map(dayWord) ?? idle(entry))
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 2) {
                 if let n = entry.next, let d {
@@ -77,7 +82,7 @@ struct CountdownView: View {
                     Text(title(n)).font(.caption).lineLimit(1)
                     if !n.status.isEmpty { Text(n.status).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
                 } else {
-                    Text("No packages on the way").font(.caption)
+                    Text(idle(entry)).font(.caption)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -115,8 +120,8 @@ struct CountdownView: View {
         } else {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: "shippingbox").font(.title2).foregroundStyle(Shared.accent)
-                Text("No packages on the way").font(.subheadline.weight(.semibold))
-                Text("Add a UPS number in Cartons.").font(.caption).foregroundStyle(.secondary)
+                Text(idle(entry)).font(.subheadline.weight(.semibold))
+                if entry.onTheWay == 0 { Text("Add a UPS number in Cartons.").font(.caption).foregroundStyle(.secondary) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }

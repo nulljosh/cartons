@@ -3,6 +3,7 @@
 One number first: days until it shows up. Everything below serves that.
 
 ## v1.1 (next build, while 1.0 is in review)
+- [ ] **Resume here (2026-12-15).** Apple rejected iOS 1.1.0 (3) on 2026-11-26, guideline 2.1(a): the sample number in our review notes (1Z999AA10123456784) is Label Created with no date, and the parser dropped any page without a date. Fixed in app and Worker, build 4, with a "See a sample" package. Left: screenshot QA on iPad Air 11 and Mac, `web/mac.webp` for the landing page, `npx wrangler deploy`, archive and upload build 4, new review notes, then resubmit on Joshua's yes. The live Mac 1.0.0 has the same bug and needs 1.0.1.
 
 ## v1 to v10: the tracker people keep
 - v3 Widgets: next delivery on the home and lock screen (blocked: the App Group needs Joshua to run `asc web auth login` himself)

@@ -21,6 +21,10 @@ assert.equal(ic.eta, "Monday, 10/12/2026 at 2:14 P.M.");
 // a delivered page with no date: never show the next line as the date
 const bare = parse(`Delivered\nLatest Update\n${n}\nService\nUPS Express 12:00`, n);
 assert.ok(bare.delivered && bare.eta === null);
+// real page for UPS's sample number, captured 2026-12-15: label created, no date anywhere (App Review rejected 1.1.0 on this)
+const label = parse(`Tracking Details\n${n}\ncontent_copy\nCopy Tracking Number\nLabel Created\nLatest Update\nNo Information Available\nNon-clickable step 5\nDelivery\ninactive\nNon-clickable step 4\nOut for Delivery\ninactive\nNon-clickable step 3\nOn the Way\ninactive\nNon-clickable step 2\nWe Have Your Package\ninactive\nNon-clickable step 1\nLabel Created\nactive\n Show Details keyboard_arrow_down\nShipment Details`, n);
+assert.ok(label.status === "Label Created" && label.eta === null && !label.delivered);
+assert.deepEqual(label.steps.map((x) => x.name), ["Label Created", "We Have Your Package", "On the Way", "Out for Delivery", "Delivery"]);
 assert.equal(parse("Tracking Details\nLoading", n), null);
 assert.ok(isNotFound("We could not locate the shipment details for this tracking number."));
 assert.equal(day("Friday, January 2", new Date(2026, 11, 30)), "2027-01-02");

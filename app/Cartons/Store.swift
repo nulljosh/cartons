@@ -108,6 +108,23 @@ final class Store {
     }
     #endif
 
+    /// A made-up package anyone can add from the empty list to see the countdown. Always three days out, never asks UPS.
+    static let sample = "SAMPLE"
+    private static var sampleStatus: Status {
+        let eta = Calendar.current.date(byAdding: .day, value: 3, to: .now)!
+        let steps = [("Label Created", "completed"), ("We Have Your Package", "completed"), ("On the Way", "active"),
+                     ("Out for Delivery", "inactive"), ("Delivery", "inactive")].map { Step(name: $0.0, state: $0.1) }
+        return Status(number: sample, status: "On the Way", eta: eta.formatted(date: .complete, time: .omitted), etaDate: eta, delivered: false,
+                      lastLocation: "Louisville, KY", service: "UPS® Ground", shipTo: "SEATTLE, WA US", steps: steps)
+    }
+
+    func addSample() {
+        guard !parcels.contains(where: { $0.number == Self.sample }) else { return }
+        parcels.insert(Parcel(number: Self.sample, name: String(localized: "Sample package")), at: 0)
+        save()
+        Task { await refresh(Self.sample) }
+    }
+
     /// Accepts a bare number or a pasted tracking link.
     static func parse(_ text: String) -> String? { Shared.trackingNumber(in: text) }
 
@@ -156,7 +173,7 @@ final class Store {
     func refresh(_ n: String) async {
         guard !isDemo else { return }
         do {
-            let s = try await UPSPage().fetch(n)
+            let s = n == Self.sample ? Self.sampleStatus : try await UPSPage().fetch(n)
             statuses[n] = s
             notifyIfMoved(n, s)
             errors[n] = nil
@@ -168,7 +185,7 @@ final class Store {
             etas[n] = s.delivered ? nil : s.etaDate
             UserDefaults.standard.set(etas, forKey: "lastETA")
         } catch {
-            errors[n] = String(localized: "UPS didn't answer. Pull to retry.")
+            errors[n] = (error as? UPSPage.Failure)?.errorDescription ?? String(localized: "UPS didn't answer. Pull to retry.")
         }
     }
 
