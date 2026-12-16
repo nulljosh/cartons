@@ -66,7 +66,7 @@ private struct ShareView: View {
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             Button(action: done) {
-                Text("Done").font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 48)
+                Text("Done").font(.headline).foregroundStyle(Shared.onAccent).frame(maxWidth: .infinity, minHeight: 48)
                     .background(Capsule().fill(Shared.accent))
             }
             .buttonStyle(.plain)

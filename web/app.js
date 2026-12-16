@@ -35,6 +35,7 @@ function row(n) {
     const box = document.createElement("div"); box.className = "days";
     if (s.delivered) box.innerHTML = "<b>✓</b><span>delivered</span>";
     else if (d !== null) box.innerHTML = d <= 0 ? "<b>Today</b>" : `<b>${d}</b><span>${d === 1 ? "day" : "days"}</span>`;
+    else box.innerHTML = "<span>No date yet</span>";
     li.append(box);
   }
   const x = document.createElement("button"); x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", `Remove ${n}`);

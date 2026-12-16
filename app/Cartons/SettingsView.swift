@@ -11,7 +11,7 @@ struct SettingsView: View {
                 Section("Profile") {
                     HStack(spacing: 16) {
                         Text(String(name.first ?? "C").uppercased())
-                            .font(.title2.weight(.semibold)).foregroundStyle(.white)
+                            .font(.title2.weight(.semibold)).foregroundStyle(Brand.onAccent)
                             .frame(width: 48, height: 48).background(Brand.accent, in: Circle())
                         TextField("Your name", text: $name).font(.headline)
                     }

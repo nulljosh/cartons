@@ -7,6 +7,7 @@ import UIKit
 /// Mirrors brand/tokens.css.
 enum Brand {
     static let accent = Shared.accent  // kraft deep
+    static let onAccent = Shared.onAccent
 
     /// Registers the bundled Cartons Sans faces and puts them on the navigation bar titles. Call once at launch.
     static func registerFonts() {

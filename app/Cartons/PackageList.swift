@@ -25,7 +25,7 @@ struct PackageList: View {
                             Text("Paste a UPS tracking number or link. Tuck will watch it for you.")
                         } actions: {
                             Button { adding = true } label: {
-                                Text("Add a package").font(.carton(.headline, "Semibold")).foregroundStyle(.white)
+                                Text("Add a package").font(.carton(.headline, "Semibold")).foregroundStyle(Brand.onAccent)
                                     .padding(.horizontal, 24).frame(minHeight: 48).background(Capsule().fill(Brand.accent)).contentShape(Capsule())
                             }
                             .buttonStyle(.plain)
@@ -115,7 +115,7 @@ struct Row: View {
         } else if let d = status?.daysLeft {
             VStack(spacing: 0) {
                 Text(d <= 0 ? "Today" : "\(d)").font(.carton(.title, "Semibold", size: d <= 0 ? 17 : 32))
-                if d > 0 { Text(d == 1 ? "day" : "days").font(.carton(.caption, "Medium")).foregroundStyle(.secondary) }
+                if d > 0 { Text(d == 1 ? "day" : "days").font(.carton(.caption, "Medium")).foregroundStyle(Color.secondary) }
             }
             .foregroundStyle(Brand.accent)
             .frame(minWidth: 48)
@@ -150,7 +150,7 @@ struct Detail: View {
                             Text("Checking").font(.carton(.subheadline)).foregroundStyle(.secondary)
                         }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 16)
+                    .frame(maxWidth: .infinity).padding(.vertical, 16).listRowSeparator(.hidden)
                 }
             }
             if let s = status, s.delivered {
@@ -161,13 +161,13 @@ struct Detail: View {
                         if let eta = s.eta { Text(eta).font(.carton(.subheadline)).foregroundStyle(.secondary) }
                         if !current.isArchived {
                             Button { store.setArchived(current, true); dismiss() } label: {
-                                Text("Archive it").font(.carton(.headline, "Semibold")).foregroundStyle(.white)
+                                Text("Archive it").font(.carton(.headline, "Semibold")).foregroundStyle(Brand.onAccent)
                                     .padding(.horizontal, 24).frame(minHeight: 48).background(Capsule().fill(Brand.accent)).contentShape(Capsule())
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 16)
+                    .frame(maxWidth: .infinity).padding(.vertical, 16).listRowSeparator(.hidden)
                     .onAppear { if !celebrated.contains(parcel.number) { cheer = true } }
                     .onDisappear { if !celebrated.contains(parcel.number) { celebrated += ",\(parcel.number)" } }
                 }
@@ -184,7 +184,7 @@ struct Detail: View {
                             Text("No delivery date yet").font(.carton(.subheadline, "Medium")).foregroundStyle(.secondary)
                         }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 16)
+                    .frame(maxWidth: .infinity).padding(.vertical, 16).listRowSeparator(.hidden)
                     .accessibilityElement(children: .combine)
                 }
                 #if os(iOS)
@@ -236,7 +236,7 @@ struct Detail: View {
                 }
                 #endif
                 if parcel.number != Store.sample {
-                    Link("Open on ups.com", destination: URL(string: "https://www.ups.com/track?tracknum=\(parcel.number)")!)
+                    Link("Open on ups.com", destination: URL(string: "https://www.ups.com/track?tracknum=\(parcel.number)")!).foregroundStyle(Brand.accent)
                 }
             }
         }

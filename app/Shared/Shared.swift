@@ -16,7 +16,24 @@ struct Snap: Codable, Hashable {
 /// Code the app, the widgets and the share extension all compile.
 enum Shared {
     static let group = "group.com.nulljosh.carton"
-    static let accent = Color(red: 0x8c / 255, green: 0x5a / 255, blue: 0x2c / 255)  // kraft deep, brand/tokens.css
+    // brand/tokens.css: kraft deep on light, its lighter twin on dark so the countdown stays readable
+    static let accent = adaptive(light: (0x8c, 0x5a, 0x2c), dark: (0xe0, 0xa9, 0x6d))
+    /// Text on an accent fill: white on kraft deep, ink on the light one.
+    static let onAccent = adaptive(light: (0xff, 0xff, 0xff), dark: (0x2b, 0x1a, 0x0b))
+
+    private static func adaptive(light: (Int, Int, Int), dark: (Int, Int, Int)) -> Color {
+        #if os(macOS)
+        Color(nsColor: NSColor(name: nil) { a in
+            let c = a.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: CGFloat(c.0) / 255, green: CGFloat(c.1) / 255, blue: CGFloat(c.2) / 255, alpha: 1)
+        })
+        #else
+        Color(uiColor: UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat(c.0) / 255, green: CGFloat(c.1) / 255, blue: CGFloat(c.2) / 255, alpha: 1)
+        })
+        #endif
+    }
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 
     /// A bare number or a pasted tracking link, as the UPS number it holds.

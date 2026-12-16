@@ -127,7 +127,7 @@ struct Onboarding: View {
             .accessibilityElement()
             .accessibilityLabel("Page \(page + 1) of \(pages.count + 1)")
             Button { last ? done() : go(1) } label: {
-                Text(last ? "Start tracking" : "Next").font(.carton(.headline, "Semibold")).foregroundStyle(.white)
+                Text(last ? "Start tracking" : "Next").font(.carton(.headline, "Semibold")).foregroundStyle(Brand.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 48).background(Capsule().fill(Brand.accent)).contentShape(Capsule())
             }
             .buttonStyle(.plain)
