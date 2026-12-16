@@ -25,6 +25,7 @@ Paste a UPS tracking number, or the whole link from a shipping email. Cartons re
 xcodegen generate && open Cartons.xcodeproj
 tests/run.sh               # Swift parser check against real UPS page text
 node worker/parse.test.mjs # the web parser, same page text
+node --test tests/web.test.mjs # site links and Worker routes (npm ci first)
 npx wrangler deploy        # website and /api/track
 ```
 

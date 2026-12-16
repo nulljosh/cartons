@@ -1,15 +1,36 @@
 name: test
-on: [push, pull_request]
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "test-${{ github.ref }}", cancel-in-progress: true }
 jobs:
-  test:
-    runs-on: macos-15
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Parser check
-        run: tests/run.sh
+      - run: npm ci --ignore-scripts
       - name: Web parser check
         run: node worker/parse.test.mjs
+      - name: Site and Worker check
+        run: node --test tests/web.test.mjs
       - name: Font check
         run: |
           python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet fonttools brotli
           /tmp/v/bin/python scripts/gen_font.py --check
+  app:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parser check
+        run: tests/run.sh
+      - name: Generate the project
+        run: brew install --quiet xcodegen && xcodegen generate
+      - name: Build for iPhone, iPad and Mac
+        run: |
+          set -o pipefail
+          for d in "generic/platform=iOS Simulator" "generic/platform=macOS"; do
+            xcodebuild -project Cartons.xcodeproj -scheme Cartons -destination "$d" CODE_SIGNING_ALLOWED=NO build | grep -E "error:|BUILD"
+          done
