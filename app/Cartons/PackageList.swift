@@ -60,7 +60,7 @@ struct PackageList: View {
             }
             .navigationTitle(archive ? "Archive" : "Cartons")
             .navigationDestination(for: Parcel.self) { Detail(parcel: $0) }
-            .toolbar { if !archive { Button("Add", systemImage: "plus") { adding = true } } }
+            .toolbar { if !archive { Button("Add", systemImage: "plus") { Task { if await store.hasRoom() { adding = true } } } } }
             .sheet(isPresented: $adding) { AddSheet() }
             .refreshable { await store.refreshAll() }
             .sensoryFeedback(.success, trigger: store.parcels.count) { old, new in !archive && new > old }
@@ -191,8 +191,11 @@ struct Detail: View {
                 if store.canFollow {
                     Section {
                         Button(following ? "Stop Following" : "Follow on Lock Screen", systemImage: following ? "xmark.circle" : "lock.iphone") {
-                            if following { store.unfollow(parcel.number) } else { store.follow(current) }
-                            following.toggle()
+                            Task {  // the sample shows it off for free
+                                if !following, parcel.number != Store.sample, !(await ProStore.shared.allows()) { return }
+                                if following { store.unfollow(parcel.number) } else { store.follow(current) }
+                                following.toggle()
+                            }
                         }
                     } footer: {
                         Text("Keeps the countdown on your Lock Screen and in the Dynamic Island until it arrives.")

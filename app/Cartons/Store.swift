@@ -71,17 +71,6 @@ final class Store {
         pullFromCloud()
         let args = ProcessInfo.processInfo.arguments  // QA hook: -add <url or number>
         if let i = args.firstIndex(of: "-add"), i + 1 < args.count { add(args[i + 1]) }
-        addPending()
-    }
-
-    /// Adds what the share extension picked up from Mail or Safari while Cartons was closed.
-    func addPending() {
-        #if os(iOS)
-        let numbers = Shared.pending
-        guard !numbers.isEmpty else { return }
-        Shared.pending = []
-        for n in numbers { add(n) }
-        #endif
     }
 
     #if DEBUG

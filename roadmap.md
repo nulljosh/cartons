@@ -4,7 +4,7 @@ One number first: days until it shows up. Everything below serves that.
 
 ## Now
 - [ ] iPhone and iPad 1.1.0 build 4: watch for Apple's answer (build 3 was rejected 2026-11-26 under 2.1(a), fixed)
-- [ ] Mac 1.0.1: ship the fix for packages with no delivery date, 1.0.0 still shows an error
+- [ ] 1.2.0 Cartons Pro, iPhone, iPad and Mac: built; submit after 1.1.0 is approved, in its turn (one submission a week). It also carries the Mac fix for packages with no delivery date; 1.0.0 still shows an error
 
 ## v1 to v10: the tracker people keep
 - v6 Canada Post and USPS (Canada Post 403s plain requests, so it needs the WebKit reader; waiting on one real Canada Post number to build against)

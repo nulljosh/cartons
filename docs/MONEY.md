@@ -4,15 +4,17 @@ How Cartons makes money. The company plan is `REVENUE.md` in the Code root; the 
 
 ## Price and rail
 
-$0.99 upfront on the App Store (ASC 6825115360), iPhone, iPad and Mac in one purchase. Apple keeps 15%, so each sale pays about $0.84. The web app at cartons.jaybulb.com stays free.
+Free to download (ASC 6825115360), iPhone, iPad and Mac. From 1.2.0, Cartons Pro is $1.99 a month or $14.99 a year after 3 free days, sold through the App Store. Apple keeps 15%. The web app at cartons.jaybulb.com stays free and has no Pro.
 
 ## What is actually sold
 
-A tracker that turns a UPS number into a countdown to the delivery day. The tracking data belongs to UPS. Cartons reads UPS's own tracking page in a hidden web view and sells none of it. The risk is that UPS changes that page or stops it being read. No price fixes that.
+More than three packages at a time, and the countdown on the Lock Screen and in the Dynamic Island. Three packages at a time, every detail UPS gives, the widgets, notifications, iCloud sync and the archive stay free. Anyone who had Cartons before 1.2.0 keeps everything (`ProPlan.hadItBefore`).
+
+The tracking data belongs to UPS. Cartons reads UPS's own tracking page in a hidden web view and sells none of it. The risk is that UPS changes that page or stops it being read, or that Apple asks whether we may charge for an app built on it (guideline 5.2.2, see `REVIEW.md`). No price fixes that.
 
 ## Who pays and why
 
-Someone who gets packages and wants one calm screen. Not an account, not an inbox scan, not a subscription. The big trackers want one of those three, and Cartons asks for a dollar, once.
+Someone with a lot of parcels coming, such as a small seller or a busy December.
 
 ## Cost to serve
 
@@ -24,26 +26,8 @@ No paid API in the app. The web app is a Worker that loads UPS's tracking page i
 - 2026-10-20: 1.0.0 went to App Review on iOS and Mac. The price moved from free to $0.99 the same day, before the first sale.
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 
-## Role in the company plan
-
-Catalogue. GTM.md lists it as a $0.99 app that is free on the web. It serves Stage 0 as a dollar app that proves strangers pay. It gets no hero push, and under Stage 2 it either folds into the grid or is retired.
-
-## Next
-
-Once 1.0 is live and the Sales role is on the key, read the first month of store sales against web visits. If the store sells nothing for a month, the price goes free.
-
-## Million, billion, trillion
-
-**A million.** Cartons is the package tracker people keep on their home screen because it asks for nothing but a number.
-
-**A billion.** Cartons is how most people follow a parcel, and the only thing anyone pays for is one dollar on their phone.
-
-**A trillion.** Cartons follows a parcel from any carrier, which only works if the carriers open their data, and that decision is not ours.
-
 ## Change it
 
-`asc pricing schedule create --app 6825115360 --price 0.99 --base-territory USA --start-date YYYY-MM-DD`. Swap `--price 0.99` for `--free` to revert. No build, no review. Only with Joshua's yes in chat.
+Plan prices live in App Store Connect and in `app/UITests/Cartons.storekit`. Only with Joshua's yes in chat.
 
-Anyone who got Cartons while it was free keeps it free.
-
-*ASC 6825115360. Verified 2026-11-02.*
+*ASC 6825115360. Verified 2026-12-18: free.*

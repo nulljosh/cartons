@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(Store.self) private var store
     @AppStorage("profileName") private var name = ""
     @AppStorage("sync") private var sync = true
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         NavigationStack {
@@ -16,6 +17,9 @@ struct SettingsView: View {
                         TextField("Your name", text: $name).font(.headline)
                     }
                     .padding(.vertical, 4)
+                }
+                if ProStore.canSell {
+                    Section { ProRow() } header: { Text(verbatim: pro.plan.name) } footer: { ProFooter() }
                 }
                 Section {
                     Toggle("iCloud Sync", isOn: $sync)
