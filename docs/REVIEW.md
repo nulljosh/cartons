@@ -3,6 +3,9 @@
 ## Privacy nutrition label
 Data Not Collected. Cartons has no account, no analytics and no server for the app. Tracking numbers stay on the device and in the user's own iCloud key-value store.
 
+## Review notes to add for 1.2.0
+Cartons Pro is an auto-renewing subscription, $1.99 a month or $14.99 a year after a 3-day free trial. Settings, then Get Cartons Pro, opens the plans; so does adding a fourth package. It adds any number of packages at once and the Lock Screen countdown. See a sample can still be followed on the Lock Screen for free.
+
 ## Review notes (1.1.0, build 4)
 Build 4 fixes the bug you reported under 2.1(a), where tracking showed no details.
 

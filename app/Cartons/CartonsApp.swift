@@ -30,9 +30,9 @@ struct CartonsApp: App {
         #if os(macOS)
         .defaultSize(width: 520, height: 760)
         #else
-        .onChange(of: phase) { _, p in
+        .onChange(of: phase, initial: true) { _, p in
             if p == .background { Store.scheduleRefresh() }
-            if p == .active { store.addPending() }  // numbers shared from Mail or Safari
+            if p == .active { Task { await store.addShared() } }  // numbers shared from Mail or Safari
         }
         .backgroundTask(.appRefresh(Store.refreshID)) {
             Store.scheduleRefresh()
@@ -52,6 +52,8 @@ private final class Banners: NSObject, UNUserNotificationCenterDelegate {
 /// Splash, then onboarding on first run, then the tabs.
 private struct Root: View {
     @AppStorage("onboarded") private var onboarded = false
+    @Environment(Store.self) private var store
+    @ObservedObject private var pro = ProStore.shared
     @State private var splash = true
     @State private var tab = ProcessInfo.processInfo.arguments.firstIndex(of: "-tab").map { Int(ProcessInfo.processInfo.arguments[$0 + 1]) ?? 0 } ?? 0  // QA hook: -tab 2
 
@@ -68,6 +70,10 @@ private struct Root: View {
             }
             if splash { Splash().transition(.opacity).zIndex(1) }
         }
+        .proPlans($pro.showingPlans)
+        #if os(iOS)
+        .onChange(of: pro.isPro) { _, on in if on { Task { await store.addShared() } } }  // what was waiting for room
+        #endif
         .task {
             if ProcessInfo.processInfo.arguments.contains("-splash") { return }  // QA hook: hold the splash
             try? await Task.sleep(for: .seconds(1.3))

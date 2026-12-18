@@ -2,4 +2,4 @@
 
 2/ Paste a UPS tracking number or the whole link from a shipping email. It reads the status from UPS and puts a countdown next to the package. No account, no server. Syncs through iCloud.
 
-3/ Free to try on the web. The iPhone, iPad and Mac app is $0.99 once.
+3/ Free on the web, iPhone, iPad and Mac.

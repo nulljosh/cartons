@@ -7,12 +7,15 @@ UPS's API needs a UPS shipping account for keys, and ups.com blocks plain HTTP (
 
 A page with no date is a real answer: UPS shows none while only the label exists. `parse` accepts a page with a date label or an active step, and `fetch` gives a missing date 3 seconds to render. Dropping dateless pages got iOS 1.1.0 build 3 rejected. The "See a sample" package (`Store.sample`) never asks UPS.
 
+## Cartons Pro (from 1.2.0)
+`AppPro.swift` is the same file in every app; `CartonsPro.swift` has this app's words, the three free packages and `addShared()`, which keeps a shared number waiting when the list is full. `tests/run.sh` compiles `Store.swift` alone, so keep Pro out of it. Keep `app/UITests/Cartons.storekit` the same as App Store Connect. Money: `docs/MONEY.md`.
+
 ## Layout
 - `app/Cartons/`: SwiftUI. `Shared.accent` and `onAccent` change in dark mode, so never put plain white on the accent. `Brand` registers Cartons Sans and `Font.carton(_:)` sets it at Dynamic Type sizes. `Store` (list, archive, iCloud key-value sync), `PackageList` (Packages and Archive tabs), `SettingsView` (profile, sync), `UPSPage` (the reader), `Mascot` (Tuck, the splash and onboarding).
 - `app/Shared/`: compiled into the app and both iPhone extensions. `Snap` (what widgets read), the App Group `group.com.nulljosh.carton`, `Shared.next` (which package the countdown shows), the share inbox `Shared.pending`, and `DeliveryAttributes` for the Live Activity. `Store.publish()` writes the snaps after every check and save.
 - `app/Widgets/` (iPhone only, `CartonsWidgets`): the Countdown widget (Home Screen small and medium, Lock Screen circular, rectangular and inline) and the Live Activity a package starts from "Follow on Lock Screen" in its detail view. Live Activities update on each check and end four hours after delivery.
 - `app/Share/` (iPhone only, `CartonsShare`): share a UPS email, link or text from Mail or Safari; the number waits in `Shared.pending` and Cartons adds it the next time it opens.
-- iPhone is 1.1.0 (`MARKETING_VERSION[sdk=iphone*]`), Mac stays 1.0.0 because none of this reaches the Mac. Both extensions need the App Group on their App IDs before an archive signs.
+- iPhone, iPad and Mac are all 1.2.0. Both extensions need the App Group on their App IDs before an archive signs.
 - `app/Cartons.icon`: Icon Composer bundle, the source of the app icon. Drawing in `brand/src/box.svg`. `app/Tuck.icon` is the alternate icon (iOS only, picked in Settings), layers drawn in `brand/src/tuck/`.
 - `brand/`: `BRAND.md` is the rulebook, `tokens.css` the web tokens, `cover/` the App Store cover.
 - `fonts/`: Cartons Sans (Inter, OFL, renamed). Rebuild with `uv run --with fonttools --with brotli scripts/gen_font.py`, then `--check`.

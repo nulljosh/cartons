@@ -37,7 +37,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.carton
         DEVELOPMENT_TEAM: QMM486NPYC
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
@@ -49,8 +49,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Cartons
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": app/Cartons-macOS.entitlements
-        MARKETING_VERSION: 1.0.0
-        "MARKETING_VERSION[sdk=iphone*]": 1.1.0  # widgets, Live Activity and share are iPhone only
+        MARKETING_VERSION: 1.2.0
         SWIFT_VERSION: "5.9"
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -75,8 +74,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.carton.widgets
         DEVELOPMENT_TEAM: QMM486NPYC
-        MARKETING_VERSION: 1.1.0
-        CURRENT_PROJECT_VERSION: "4"
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: "5"
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
@@ -106,8 +105,33 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.carton.share
         DEVELOPMENT_TEAM: QMM486NPYC
-        MARKETING_VERSION: 1.1.0
-        CURRENT_PROJECT_VERSION: "4"
+        MARKETING_VERSION: 1.2.0
+        CURRENT_PROJECT_VERSION: "5"
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
+
+  # Buys Cartons Pro from a local test store. Run by .github/workflows/test.yml.
+  CartonsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: app/UITests
+        excludes: ["*.storekit"]
+      - path: app/UITests/Cartons.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Cartons
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.carton.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Cartons
+
+schemes:
+  Cartons:
+    build:
+      targets: { Cartons: all, CartonsUITests: [test] }
+    test:
+      targets: [CartonsUITests]
+    archive: { config: Release }
