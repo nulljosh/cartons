@@ -34,3 +34,6 @@ One number first: days until it shows up. Everything below serves that.
 - v80 Web app at parity with iOS, synced through iCloud web
 - v90 Open data export, JSON and CSV
 - v100 Ten years of packages in one calm list
+
+## Ingested 2026-12-22
+- [ ] (Note "Cartons") iOS still waiting on Apple? Checked 2026-12-22: yes, iOS 1.1.0 is WAITING_FOR_REVIEW.
