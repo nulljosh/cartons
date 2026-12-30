@@ -221,6 +221,11 @@ final class Store {
             return Snap(number: p.number, name: p.name, status: s?.status ?? "", eta: s?.etaDate ?? etas[p.number], delivered: s?.delivered ?? false)
         })
         WidgetCenter.shared.reloadAllTimelines()
+        WatchLink.shared.send(summary: active.count == 1 ? "1 package" : "\(active.count) packages", rows: active.map { p in
+            let s = statuses[p.number]
+            let eta = s?.etaDate ?? etas[p.number]
+            return ["title": p.name.isEmpty ? p.number : p.name, "detail": [s?.status, eta?.formatted(.dateTime.weekday().month().day())].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " \u{00b7} ")]
+        })
         #endif
     }
 
